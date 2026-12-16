@@ -455,7 +455,8 @@ public class ModelViewerTooltipComponent extends TooltipBorderColorComponent {
 
     private void renderSpawnEggEntity(GuiGraphicsExtractor context, int x, int y, int width, int height, int z, SpawnEggItem spawnEggItem) throws Exception {
         //? if >1.21.8 {
-        var entityType = spawnEggItem.getType(stack);
+        // 26.4: SpawnEggItem.getType(stack) moved to TypedEntityData.getType(stack).
+        var entityType = net.minecraft.world.item.component.TypedEntityData.getType(stack);
         if (entityType == null) return;
         //?} else {
         /*var entityType = ((SpawnEggItemEntityAccessor) spawnEggItem).get();

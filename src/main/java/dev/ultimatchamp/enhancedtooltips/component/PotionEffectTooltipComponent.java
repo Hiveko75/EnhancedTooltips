@@ -29,7 +29,7 @@ import net.minecraft.client.gui.Hud;
 //?}
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.Gui;
 import net.minecraft.resources.Identifier;
 //?} else {
@@ -115,7 +115,7 @@ public record PotionEffectTooltipComponent(ItemStack stack) implements EnhancedT
             *///?}
 
             //? if >1.21.5 {
-            context.blitSprite(RenderPipelines.GUI_TEXTURED, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
+            context.blitSprite(GuiPipeline.TEXTURED, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
             //?} else if >1.21.1 {
             /*context.blitSprite(RenderType::guiTextured, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
             *///?} else {

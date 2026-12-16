@@ -32,8 +32,10 @@ stonecutter {
         register("26.1.2", "fabric", "neo")
         register("26.2", "fabric", "neo")
         register("26.3", "fabric", "neo")
+        // Hiveko's unofficial 26.4 build: this branch carries the 26.4 sources, so only 26.4-fabric builds from it.
+        register("26.4", "fabric")
 
-        vcsVersion = "26.3-fabric"
+        vcsVersion = "26.4-fabric"
     }
 }
 

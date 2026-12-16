@@ -10,7 +10,7 @@ import net.minecraft.world.item.*;
 import org.jetbrains.annotations.NotNull;
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?} else {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
@@ -92,7 +92,7 @@ public record ArmorTooltipComponent(ItemStack stack) implements EnhancedTooltips
 
                 for (int j = 0; j < prot / 2; j++) {
                     //? if >1.21.5 {
-                    context.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/armor_full"), x + j * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
+                    context.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/armor_full"), x + j * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
                     //?} else if >1.21.1 {
                     /*context.blitSprite(RenderType::guiTextured, Identifier.withDefaultNamespace("hud/armor_full"), textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + j * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
                     *///?} else {
@@ -102,7 +102,7 @@ public record ArmorTooltipComponent(ItemStack stack) implements EnhancedTooltips
 
                 if (prot % 2 == 1) {
                     //? if >1.21.5 {
-                    context.blitSprite(RenderPipelines.GUI_TEXTURED, Identifier.withDefaultNamespace("hud/armor_half"), x + prot / 2 * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
+                    context.blitSprite(GuiPipeline.TEXTURED, Identifier.withDefaultNamespace("hud/armor_half"), x + prot / 2 * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
                     //?} else if >1.21.1 {
                     /*context.blitSprite(RenderType::guiTextured, Identifier.withDefaultNamespace("hud/armor_half"), textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + prot / 2 * 9, y, textRenderer.lineHeight, textRenderer.lineHeight);
                     *///?} else {

@@ -10,7 +10,7 @@ import org.jetbrains.annotations.NotNull;
 import java.awt.Color;
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?} else if >1.21.1 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
@@ -49,7 +49,7 @@ public class TooltipBackgroundComponent implements EnhancedTooltipsTooltipCompon
                 *///?}
                 context.blitSprite(
                         //? if >1.21.5 {
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         //?} else if >1.21.1 {
                         /*RenderType::guiTextured,
                          *///?}
@@ -105,7 +105,7 @@ public class TooltipBackgroundComponent implements EnhancedTooltipsTooltipCompon
         *///?}
         context.blitSprite(
                 //? if >1.21.5 {
-                RenderPipelines.GUI_TEXTURED,
+                GuiPipeline.TEXTURED,
                 //?} else if >1.21.1 {
                 /*RenderType::guiTextured,
                 *///?}

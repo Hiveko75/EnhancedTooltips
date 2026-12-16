@@ -29,7 +29,7 @@ import net.minecraft.client.gui.Hud;
 *///?}
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?} else if >1.21.1 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
@@ -200,7 +200,7 @@ public class FoodTooltipComponent implements EnhancedTooltipsTooltipComponent {
 
             for (int i = 0; i < (int) fullHungers; i++) {
                 //? if >1.21.5 {
-                context.blitSprite(RenderPipelines.GUI_TEXTURED, fullHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
+                context.blitSprite(GuiPipeline.TEXTURED, fullHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
                 //?} else if >1.21.1 {
                 /*context.blitSprite(RenderType::guiTextured, fullHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
                 *///?} else {
@@ -211,7 +211,7 @@ public class FoodTooltipComponent implements EnhancedTooltipsTooltipComponent {
 
             if (hasHalfHunger) {
                 //? if >1.21.5 {
-                context.blitSprite(RenderPipelines.GUI_TEXTURED, halfHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
+                context.blitSprite(GuiPipeline.TEXTURED, halfHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
                 //?} else if >1.21.1 {
                 /*context.blitSprite(RenderType::guiTextured, halfHunger, textRenderer.lineHeight, textRenderer.lineHeight, 0, 0, x + hungerWidth, lineY, textRenderer.lineHeight, textRenderer.lineHeight);
                 *///?} else {
@@ -270,7 +270,7 @@ public class FoodTooltipComponent implements EnhancedTooltipsTooltipComponent {
 
                 if (config.foodAndDrinks.effectsTooltip == EnhancedTooltipsConfig.EffectsTooltipMode.WITH_ICONS) {
                     //? if >1.21.5 {
-                    context.blitSprite(RenderPipelines.GUI_TEXTURED, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
+                    context.blitSprite(GuiPipeline.TEXTURED, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
                     //?} else if >1.21.1 {
                     /*context.blitSprite(RenderType::guiTextured, effectTexture, x, lineY - 1, textRenderer.lineHeight, textRenderer.lineHeight);
                     *///?} else {

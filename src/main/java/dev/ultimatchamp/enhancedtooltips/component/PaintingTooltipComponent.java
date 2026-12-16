@@ -13,7 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import org.jetbrains.annotations.NotNull;
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?} else if <1.21.5 {
 /*import net.minecraft.world.item.component.CustomData;
 import net.minecraft.world.entity.EntityType;
@@ -76,16 +76,17 @@ public class PaintingTooltipComponent implements EnhancedTooltipsTooltipComponen
     public void drawImage(@NotNull Font textRenderer, int x, int y, int width, int height, @NotNull GuiGraphicsExtractor context) {
         if (this.variant == null) return;
         //? if >1.21.8 {
-        TextureAtlas paintingAtlas = (TextureAtlas) Minecraft.getInstance()
-                .getTextureManager()
-                .getTexture(Identifier.withDefaultNamespace("textures/atlas/paintings.png"));
+        // 26.4: atlases are no longer textures in the TextureManager; the AtlasManager holds them.
+        TextureAtlas paintingAtlas = Minecraft.getInstance()
+                .getAtlasManager()
+                .getAtlasOrThrow(net.minecraft.data.AtlasIds.PAINTINGS);
         TextureAtlasSprite sprite = paintingAtlas.getSprite(variant.assetId());
         //?} else {
         /*var paintingManager = Minecraft.getInstance().getPaintingTextures();
         TextureAtlasSprite sprite = paintingManager.get(this.variant);
         *///?}
         //? if >1.21.5 {
-        context.blitSprite(RenderPipelines.GUI_TEXTURED, sprite, x, y, this.width, this.height);
+        context.blitSprite(GuiPipeline.TEXTURED, sprite, x, y, this.width, this.height);
         //?} else if >1.21.1 {
         /*context.blitSprite(RenderType::guiTextured, sprite, x, y, this.width, this.height);
         *///?} else {

@@ -12,7 +12,7 @@ import net.minecraft.world.item.Rarity;
 import java.util.Locale;
 
 //? if >1.21.5 {
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 //?} else if >1.21.1 {
 /*import net.minecraft.client.renderer.RenderType;
 *///?}
@@ -39,7 +39,7 @@ public class TooltipBorderColorComponent extends TooltipBackgroundComponent {
                 *///?}
                 context.blitSprite(
                         //? if >1.21.5 {
-                        RenderPipelines.GUI_TEXTURED,
+                        GuiPipeline.TEXTURED,
                         //?} else if >1.21.1 {
                         /*RenderType::guiTextured,
                         *///?}
