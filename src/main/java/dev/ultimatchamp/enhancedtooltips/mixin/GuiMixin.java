@@ -104,7 +104,7 @@ public abstract class GuiMixin {
         }
 
         Pair<@NotNull Component, @NotNull Integer> badgeText = BadgesUtils.getBadgeText(lastToolHighlight);
-        if (config.heldItemTooltip.itemBadges && !badgeText.left().toFlatList().isEmpty()) {
+        if (config.heldItemTooltip.itemBadges && !dev.ultimatchamp.enhancedtooltips.util.FlatText.toFlatList(badgeText.left()).isEmpty()) {
             MutableComponent name = tooltip.getFirst().copy();
             Component badge = badgeText.left().copy().withColor(badgeText.right());
 

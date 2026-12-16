@@ -37,7 +37,7 @@ public class DurabilityTooltipComponent implements EnhancedTooltipsTooltipCompon
                     .append(Component.literal(String.valueOf(stack.getMaxDamage())).setStyle(Style.EMPTY.withColor(0xFF00FF00)));
             case PERCENTAGE -> {
                 Component percentageText = Component.literal(" " + (remaining * 100 / stack.getMaxDamage()) + "%");
-                yield config.durability.durabilityBar ? percentageText : percentageText.toFlatList(Style.EMPTY.withColor(stack.getBarColor())).getFirst();
+                yield config.durability.durabilityBar ? percentageText : dev.ultimatchamp.enhancedtooltips.util.FlatText.toFlatList(percentageText, Style.EMPTY.withColor(stack.getBarColor())).getFirst();
             }
             default -> Component.empty();
         };

@@ -35,7 +35,7 @@ public class HeaderTooltipComponent implements EnhancedTooltipsTooltipComponent 
         Pair<@NotNull Component, @NotNull Integer> badge = BadgesUtils.getBadgeText(stack);
         this.badgeText = badge.left();
         this.badgeColor = badge.right();
-        this.hasBadge = !this.badgeText.toFlatList().isEmpty();
+        this.hasBadge = !dev.ultimatchamp.enhancedtooltips.util.FlatText.toFlatList(this.badgeText).isEmpty();
     }
 
     @Override

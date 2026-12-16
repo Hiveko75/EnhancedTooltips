@@ -34,7 +34,7 @@ public class BadgesUtils {
         }
 
         String namespace = BuiltInRegistries.ITEM.getKey(stack.getItem()).getNamespace();
-        boolean hasBadge = !text.toFlatList().isEmpty();
+        boolean hasBadge = !FlatText.toFlatList(text).isEmpty();
 
         boolean asVanillaGroup = false;
         if (hasBadge && !namespace.equals("minecraft")) {

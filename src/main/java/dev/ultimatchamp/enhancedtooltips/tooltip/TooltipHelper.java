@@ -53,7 +53,7 @@ public class TooltipHelper {
         Integer[] colors = {null, null};
 
         if (EnhancedTooltipsConfig.load().border.borderColor == EnhancedTooltipsConfig.BorderColorMode.ITEM_NAME) {
-            displayName.visit((style, text) -> {
+            displayName.visitUnbounded((style, text) -> { // 26.4: visit(consumer, style) is visitUnbounded
                 var color = style.getColor();
                 if (color != null) {
                     if (colors[0] == null)
