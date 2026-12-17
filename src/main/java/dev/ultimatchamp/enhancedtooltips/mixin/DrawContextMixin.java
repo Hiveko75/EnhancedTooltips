@@ -26,15 +26,19 @@ import org.jetbrains.annotations.Nullable;
 
 @Mixin(GuiGraphicsExtractor.class)
 public class DrawContextMixin {
-    //? if >26.2 {
-    //? if fabric {
+    //? if >26.3 {
+    // 26.4: the last parameter became an int (it was the boolean extraSpaceAfterFirstLine in 26.3)
+    @Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
+    private void enhancedTooltips$drawTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, int extraSpace, CallbackInfo ci) {
+    //?} else if >26.2 {
+    /*//? if fabric {
     @Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
     private void enhancedTooltips$drawTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, CallbackInfo ci) {
     //?} else {
-    /*@Inject(method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"), cancellable = true)
+    /^@Inject(method = "tooltip(Lnet/minecraft/client/gui/Font;Ljava/util/List;IILnet/minecraft/client/gui/screens/inventory/tooltip/ClientTooltipPositioner;Lnet/minecraft/resources/Identifier;ZLnet/minecraft/world/item/ItemStack;)V", at = @At("HEAD"), cancellable = true)
         private void enhancedTooltips$drawTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, boolean extraSpaceAfterFirstLine, ItemStack stack, CallbackInfo ci) {
-    *///?}
-    //?} else if >1.21.11 {
+    ^///?}
+    *///?} else if >1.21.11 {
     /*//? if fabric {
     @Inject(method = "tooltip", at = @At("HEAD"), cancellable = true)
     private void enhancedTooltips$drawTooltip(Font font, List<ClientTooltipComponent> lines, int xo, int yo, ClientTooltipPositioner positioner, @Nullable Identifier style, CallbackInfo ci) {
