@@ -14,7 +14,7 @@ permissions:
   contents: write
 
 env:
-  RELEASE_TAG: 1.11.0+26.4-hiveko.2
+  RELEASE_TAG: 1.11.0+26.4-hiveko.3
 
 jobs:
   build:
@@ -58,4 +58,4 @@ jobs:
           JAR=$(ls versions/26.4-fabric/build/libs/*.jar | grep -v -e sources -e dev)
           gh release create "$RELEASE_TAG" $JAR --target "$GITHUB_SHA" --prerelease \
             --title "EnhancedTooltips 1.11.0 for Minecraft 26.4 (Fabric, unofficial build ${RELEASE_TAG##*-})" \
-            --notes "Unofficial build of EnhancedTooltips by UltimatChamp and yanggx98 (MIT) for Minecraft 26.4, Fabric, made for the Vanilla Finest modpack until the author publishes a 26.4 version. The code is 1.11.0 with the 26.4 changes: GUI sprites use GuiPipeline.TEXTURED, the painting atlas comes from the AtlasManager, a spawn egg's entity type from TypedEntityData.getType, and the tooltip hook matches 26.4's tooltip method (hiveko.1 crashed the game at start). Built against Fabric API 0.169.4+26.4 and YACL 3.9.12. This branch holds 26.4 sources only."
+            --notes "Unofficial build of EnhancedTooltips by UltimatChamp and yanggx98 (MIT) for Minecraft 26.4, Fabric, made for the Vanilla Finest modpack until the author publishes a 26.4 version. The code is 1.11.0 with the 26.4 changes: GUI sprites use GuiPipeline.TEXTURED, the painting atlas comes from the AtlasManager, a spawn egg's entity type from TypedEntityData.getType, and the tooltip hook matches 26.4's tooltip method (hiveko.1 crashed the game at start). hiveko.3: the tooltip's item is only remembered on the render thread, so the tooltip no longer switches to the plain one while the creative search is built in the background (upstream issue #70). Built against Fabric API 0.169.4+26.4 and YACL 3.9.12. This branch holds 26.4 sources only."
