@@ -1,6 +1,7 @@
 package dev.ultimatchamp.enhancedtooltips.mixin;
 
 import dev.ultimatchamp.enhancedtooltips.tooltip.TooltipItemStackCache;
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -19,6 +20,10 @@ public abstract class ItemStackMixin {
     @Inject(method = "getTooltipLines", at = @At(value = "RETURN", ordinal = 1))
     private void enhancedTooltips$getTooltip(Item.TooltipContext context, Player player, TooltipFlag type, CallbackInfoReturnable<List<Component>> cir) {
         if (cir.getReturnValue() == null || cir.getReturnValue().isEmpty()) return;
+        // Only the render thread: the creative search (SessionSearchTrees) and mods like EMI build tooltips for all
+        // items on background threads, which would overwrite the cache with other items while a tooltip is drawn.
+        Minecraft minecraft = Minecraft.getInstance();
+        if (minecraft == null || !minecraft.isSameThread()) return;
         TooltipItemStackCache.saveItemStack((ItemStack) (Object) this);
     }
     //?}
